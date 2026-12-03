@@ -1,1 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123629">
+<title>24 días para vos ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--green:#123629;--deep:#091f18;--red:#9f3434;--gold:#e5c77d;--cream:#fff5df}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'DM Sans',sans-serif;color:var(--cream);background:radial-gradient(ellipse at top,#285b43 0%,transparent 58%),linear-gradient(145deg,#091f18,#153d30);overflow-x:hidden}
+body:before{content:"✦   ❄   ✧   ❄   ✦   ❄   ✧";position:fixed;inset:0;color:#ffffff12;font-size:22px;line-height:4;letter-spacing:18px;pointer-events:none;overflow:hidden}
+.hidden{display:none!important}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;position:relative}
+.login-card{width:100%;max-width:420px;padding:38px 27px;text-align:center;background:#091f18eF;border:1px solid #e5c77d99;border-radius:24px;box-shadow:0 20px 70px #0006}
+.ornament{font-size:54px}
+h1,h2,.number{font-family:'Playfair Display',serif}
+.login-card h1{color:var(--gold);font-size:34px;margin:12px 0}
+.login-card p{line-height:1.7;color:#eee1c9}
+input{width:100%;padding:15px;border:1px solid #b99b5e;border-radius:12px;background:#fff8e9;color:#193c2e;font-size:18px;text-align:center;letter-spacing:4px;margin:13px 0}
+button{cursor:pointer;font-family:inherit}
+.main-button{width:100%;padding:14px;background:var(--red);color:white;border:0;border-radius:12px;font-weight:700;font-size:16px}
+#error{color:#ffb6a9;min-height:22px;font-size:13px;margin-top:8px}
+#calendar{position:relative;max-width:850px;margin:auto;padding:35px 18px 55px;text-align:center}
+.top-star{color:var(--gold);font-size:25px;letter-spacing:12px}
+#calendar h1{font-size:clamp(35px,8vw,56px);color:var(--gold);margin:12px 0 5px}
+.subtitle{color:#eee1c9;font-size:15px;line-height:1.7;margin:12px auto 25px}
+.countdown-note{display:inline-block;padding:10px 18px;border:1px solid #c7a965;border-radius:30px;color:var(--gold);font-size:13px;margin-bottom:27px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;max-width:650px;margin:auto}
+.door{min-height:112px;border-radius:16px;border:1px solid #d7b66e;background:linear-gradient(145deg,#a63b37,#762523);color:#fff2d8;box-shadow:0 5px 0 #4c1a1b,0 10px 18px #0003;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transition:transform .2s}
+.door:not(:disabled):hover{transform:translateY(-4px)}
+.door:disabled{cursor:not-allowed;filter:saturate(.45) brightness(.7)}
+.number{font-size:35px;color:#ffe4a0}
+.door-label{font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.door.locked{background:linear-gradient(145deg,#526b58,#304b3b);border-color:#8fa28b;box-shadow:0 5px 0 #1b3024,0 10px 18px #0003}
+.door.locked .number{color:#d6dfcb}
+.ending{color:#e9d9b7;font-family:'Playfair Display',serif;font-size:20px;line-height:1.6;margin:38px auto 0;max-width:500px}
+.ending span{display:block;color:var(--gold);font-size:27px;margin-top:12px}
+#modal{position:fixed;inset:0;background:#000c;z-index:10;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-card{width:100%;max-width:480px;max-height:85vh;overflow-y:auto;background:linear-gradient(145deg,#fff7e7,#f1dfbd);color:#244333;border:2px solid #d4b36d;border-radius:22px;padding:32px 26px 28px;text-align:center;box-shadow:0 20px 70px #0009}
+.modal-card h2{font-size:30px;color:#8f302e;margin:8px 0 18px}
+#message{white-space:pre-line;line-height:1.9;font-size:16px;text-align:left}
+.close-button{margin-top:25px;padding:12px 25px;border:0;border-radius:10px;background:#174532;color:white;font-weight:700}
+.footer{margin-top:35px;font-size:12px;color:#b8c7b7}
+@media(max-width:420px){.grid{gap:10px}.door{min-height:94px}.number{font-size:30px}.door-label{font-size:9px}}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="login-card">
+    <div class="ornament">🎄</div>
+    <h1>Un diciembre especial</h1>
+    <p>Preparé algo para vos.<br>Pero primero necesito saber si sos vos...</p>
+    <p style="color:#e5c77d">Una pequeña contraseña para entrar ❤️</p>
+    <input id="password" type="password" placeholder="Contraseña" autocomplete="off">
+    <button class="main-button" onclick="enter()">Abrir mi regalo</button>
+    <div id="error" aria-live="polite"></div>
+    <p style="font-size:12px;color:#b9c8b8;margin-top:20px">Con mucho amor, para vos.</p>
+  </div>
+</section>
+
+<main id="calendar" class="hidden">
+  <div class="top-star">✦ ❄ ✦</div>
+  <h1>24 días para vos</h1>
+  <p class="subtitle">Diciembre tiene 24 pequeñas sorpresas.<br>Una por cada día que nos acerca a Navidad.</p>
+  <div class="countdown-note">🎁 Tu calendario de Adviento · Diciembre 2026</div>
+  <div class="grid" id="doors"></div>
+  <p class="ending">No todos los regalos vienen envueltos. Algunos llegan en forma de recuerdos, palabras y momentos.<span>Feliz Navidad ❤️</span></p>
+  <div class="footer">Hecho especialmente para vos · Diciembre 2026</div>
+</main>
+
+<div id="modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-card">
+    <div style="font-size:30px">🎄 ✨ 🎁</div>
+    <h2 id="modal-title"></h2>
+    <div id="message"></div>
+    <button class="close-button" onclick="closeModal()">Cerrar ❤️</button>
+  </div>
+</div>
+
+<script>
+const PASSWORD = "2302";
+const YEAR = 2026;
+
+const surprises = [
+"Quería empezar este calendario recordándote algo: sos una de las personas más importantes de mi vida. Este diciembre tiene 24 sorpresas, pero mi favorita siempre vas a ser vos. ❤️",
+"Hoy quiero que recuerdes nuestra primera etapa: las primeras conversaciones, las primeras risas y cómo, sin darnos cuenta, fuimos construyendo algo nuestro.",
+"Una de las cosas que más me gustan de nosotros son las pequeñas costumbres que fuimos creando. Esas cosas que quizás parecen insignificantes, pero que para mí significan muchísimo.",
+"¿Cuál es uno de tus recuerdos favoritos conmigo? Quiero que nunca dejemos de coleccionar momentos juntos.",
+"Gracias por compartir conmigo tantos días, incluso los que no fueron perfectos. Una relación también se construye en los días normales, y esos también los elijo.",
+"Si pudiera guardar un instante nuestro en una cajita para volver a visitarlo cuando quisiera, tendría muchísimos candidatos. Qué lindo es tener recuerdos con vos.",
+"Hoy quiero que sepas que admiro muchas cosas de vos: tu forma de ser, tus ocurrencias y esas pequeñas características que te hacen ser quien sos.",
+"Una cita pendiente: elegir un día sin apuro, salir juntos, comer algo rico y disfrutar de estar el uno con el otro. Sin necesitar ningún plan extraordinario.",
+"Me gusta pensar en todas las versiones de nosotros que todavía no conocemos: las experiencias que nos esperan, los lugares que vamos a descubrir y las historias que todavía no contamos.",
+"Hoy toca recordar alguna de nuestras risas. Esas veces en las que algo nos causa tanta gracia que después basta con mirarnos para volver a reír.",
+"Si nuestra historia fuera una película, tendría escenas románticas, momentos absurdos, alguna discusión y muchísimas escenas que volvería a mirar.",
+"Quiero agradecerte por las veces que me escuchaste, por los momentos compartidos y por todas esas pequeñas formas en las que estuviste presente.",
+"Hoy te propongo que hagamos una lista de cinco lugares que nos gustaría conocer juntos. Que no nos falten planes ni ganas de descubrir cosas.",
+"Hay algo muy lindo en conocer a alguien cada vez más y seguir encontrando motivos para querer compartir la vida con esa persona.",
+"Una de mis cosas favoritas es imaginar nuestro futuro y todas las experiencias que todavía podemos vivir. No hace falta tener todo resuelto para ilusionarse.",
+"Hoy te regalo un abrazo pendiente. De esos que duran un poquito más y hacen que el resto del mundo pueda esperar.",
+"Quiero que nunca perdamos la capacidad de sorprendernos, de hacer tonterías, de jugar y de encontrar diversión en las cosas más simples.",
+"Si tuviera que describir nuestra historia con tres palabras, elegiría recuerdos, aprendizaje y amor. Y todavía nos quedan muchísimas páginas.",
+"Gracias por ser parte de mi vida. Por los días lindos, por las aventuras y también por todo lo que fuimos aprendiendo juntos.",
+"Hoy quiero que elijamos una canción que nos recuerde a nosotros y la guardemos como parte de nuestra historia.",
+"Me encanta que tengamos una historia que es solamente nuestra, con chistes internos, recuerdos y detalles que nadie más entendería de la misma manera.",
+"Falta poquito para Navidad. Ojalá nunca nos falten motivos para celebrar, agradecer y disfrutar de las pequeñas cosas que compartimos.",
+"Esta sorpresa viene con una misión: pensar en algo nuevo que todavía no hicimos juntos y convertirlo en un plan para el próximo año.",
+"Y llegamos al último día. Más allá de este calendario, mi deseo es que sigamos eligiendo compartir momentos, aprendiendo juntos y construyendo recuerdos. Feliz Navidad, Kevin. Te quiero muchísimo. ❤️"
+];
+
+function enter() {
+  const value = document.getElementById("password").value;
+  if (value === PASSWORD) {
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("calendar").classList.remove("hidden");
+    buildDoors();
+  } else {
+    document.getElementById("error").textContent = "Esa no es la contraseña. Probá otra vez ❤️";
+  }
+}
+
+document.getElementById("password").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") enter();
+});
+
+function buildDoors() {
+  const container = document.getElementById("doors");
+  container.innerHTML = "";
+  const now = new Date();
+  const today = now.getFullYear() === YEAR && now.getMonth() === 11 ? now.getDate() : 0;
+
+  for (let day = 1; day <= 24; day++) {
+    const button = document.createElement("button");
+    const unlocked = today >= day;
+    button.className = unlocked ? "door" : "door locked";
+    button.disabled = !unlocked;
+    button.innerHTML = `<span class="number">${day}</span><span class="door-label">${unlocked ? "Abrir ✨" : "🔒 Cerrado"}</span>`;
+    button.setAttribute("aria-label", unlocked ? `Abrir día ${day}` : `Día ${day}, todavía cerrado`);
+    if (unlocked) button.addEventListener("click", () => openDoor(day));
+    container.appendChild(button);
+  }
+}
+
+function openDoor(day) {
+  document.getElementById("modal-title").textContent = `Día ${day} de diciembre`;
+  document.getElementById("message").textContent = surprises[day - 1];
+  document.getElementById("modal").classList.remove("hidden");
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.add("hidden");
+}
+
+document.getElementById("modal").addEventListener("click", function(event) {
+  if (event.target === this) closeModal();
+});
+</script>
+</body>
+</html>
 
