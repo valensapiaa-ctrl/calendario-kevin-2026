@@ -85,7 +85,6 @@ button{cursor:pointer;font-family:inherit}
 
 <script>
 const PASSWORD = "2302";
-const PREVIEW_PASSWORD = "2402";
 const YEAR = 2026;
 
 const doors = {
@@ -314,20 +313,15 @@ Te amo muchísimo, Kevin. ❤️`}
 };
 
 function enter(){
-let previewMode = false;
-
-function enter(){
  const value=document.getElementById("password").value;
-
- if(value===PASSWORD || value===PREVIEW_PASSWORD){
-  previewMode = value===PREVIEW_PASSWORD;
+ if(value===PASSWORD){
   document.getElementById("login").classList.add("hidden");
   document.getElementById("calendar").classList.remove("hidden");
   renderDoors();
  }else{
   document.getElementById("error").textContent="Esa no es la contraseña. Probá otra vez ❤️";
  }
-} 
+}
 
 function renderDoors(){
  const grid=document.getElementById("doors");
@@ -335,7 +329,7 @@ function renderDoors(){
  const now=new Date();
  const today=now.getFullYear()===YEAR&&now.getMonth()===11?now.getDate():0;
  for(let i=1;i<=24;i++){
-  const unlocked=previewMode || today>=i;
+ const unlocked=today>=i;
   const button=document.createElement("button");
   button.className="door"+(unlocked?"":" locked");
   button.disabled=!unlocked;
