@@ -85,6 +85,7 @@ button{cursor:pointer;font-family:inherit}
 
 <script>
 const PASSWORD = "2302";
+const PREVIEW_PASSWORD = "2402";
 const YEAR = 2026;
 
 const doors = {
@@ -171,7 +172,7 @@ Te amo. ❤️`},
 
 Hay algo que me encanta de estar con vos y es poder imaginar todas las cosas que todavía nos quedan por vivir.
 
-Pienso en los viajes que algún día vamos a hacer, en conocer Italia y París, en perdernos por calles que nunca vimos, probar comidas nuevas, sacar mil fotos y volver con historias que seguramente vamos a contar una y otra vez.
+Pienso en los planes que algún día vamos a hacer, en conocer Italia y París, en perdernos por calles que nunca vimos, probar comidas nuevas, sacar mil fotos y volver con historias que seguramente vamos a contar una y otra vez.
 
 Pero también sueño con cosas mucho más simples. Con seguir compartiendo desayunos, tardes sin planes, caminatas interminables, noches de películas y esos momentos en los que no necesitamos hacer nada extraordinario para pasarla bien.
 
@@ -313,15 +314,20 @@ Te amo muchísimo, Kevin. ❤️`}
 };
 
 function enter(){
+let previewMode = false;
+
+function enter(){
  const value=document.getElementById("password").value;
- if(value===PASSWORD){
+
+ if(value===PASSWORD || value===PREVIEW_PASSWORD){
+  previewMode = value===PREVIEW_PASSWORD;
   document.getElementById("login").classList.add("hidden");
   document.getElementById("calendar").classList.remove("hidden");
   renderDoors();
  }else{
   document.getElementById("error").textContent="Esa no es la contraseña. Probá otra vez ❤️";
  }
-}
+} 
 
 function renderDoors(){
  const grid=document.getElementById("doors");
@@ -329,7 +335,7 @@ function renderDoors(){
  const now=new Date();
  const today=now.getFullYear()===YEAR&&now.getMonth()===11?now.getDate():0;
  for(let i=1;i<=24;i++){
-  const unlocked=today>=i;
+  const unlocked=previewMode || today>=i;
   const button=document.createElement("button");
   button.className="door"+(unlocked?"":" locked");
   button.disabled=!unlocked;
